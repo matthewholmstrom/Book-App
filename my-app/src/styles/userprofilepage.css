@@ -1,0 +1,83 @@
+/* Wrapper centers everything */
+.userprofile-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Two-column layout */
+.profile-columns {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  align-items: flex-start;
+}
+
+/* Each column */
+.profile-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card width control */
+.profile-card {
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+  box-sizing: border-box;
+}
+
+/* Prevent textarea overflow */
+.profile-card textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Card header with pencil/save */
+.profile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Pencil / save button */
+.icon-button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px;
+}
+
+.search-form button {
+  padding: 10px 16px;
+  background-color: #2a6ebb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Responsive fallback */
+@media (max-width: 900px) {
+  .profile-columns {
+    flex-direction: column;
+  }
+}

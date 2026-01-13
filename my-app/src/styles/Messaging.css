@@ -1,0 +1,138 @@
+.messaging-container {
+  display: flex;
+  height: 80vh;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  font-family: 'Inter', sans-serif;
+}
+
+.inbox {
+  width: 250px;
+  background: #2a6ebb; /* blue sidebar */
+  color: white;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.inbox h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 1px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding-bottom: 8px;
+}
+
+.conversation-item {
+  padding: 10px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+  background-color: rgba(255,255,255,0.05);
+}
+
+.conversation-item:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+.conversation-item.active {
+  background-color: rgba(255,255,255,0.35);
+}
+
+.conversation-item strong {
+  display: block;
+  font-size: 16px;
+}
+
+.preview {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background-color: #f4f9ff; /* light blue background */
+  border-left: 1px solid #ccc;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  word-wrap: break-word;
+}
+
+.message.sent {
+  background-color: #2a6ebb;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.message.received {
+  background-color: #e4e4e4;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.message strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.send-message {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.send-message input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.send-message button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background-color: #2a6ebb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.send-message button:hover {
+  background-color: #1f4d91;
+}
+
+.no-chat {
+  color: #555;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 30px;
+}

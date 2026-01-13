@@ -7,19 +7,19 @@ const router = express.Router();
 PORT = 1418;
 app.use(express.json());
 
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '30mb' }));
+app.use(express.urlencoded({ extended: true, limit: '30mb' }));
 
 
 app.use(express.static('public'));
 
 
 const db = mysql.createPool({
-  host: "",
-  user: "",
-  password: "",
-  database: ""
+  
 })
 
 
@@ -447,77 +447,141 @@ app.put("/api/locations", async (req, res) => {
 });
 
 
+// Serve uploaded files
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-app.delete("/api/locations/:id", async (req, res) => {
-  console.log("Received request /api/locations:id");
+// Make uploads folder if it doesn't exist
+const uploadDir = path.join(__dirname, "uploads");
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
 
-  const sql = `DELETE FROM locations WHERE id = ?`;
+// -------------------------
+// Multer setup for safe image uploads
+// -------------------------
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadDir),
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const filename = `profile_${Date.now()}${ext}`;
+    cb(null, filename);
+  },
+});
+
+const fileFilter = (req, file, cb) => {
+  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/gif"];
+  if (allowedTypes.includes(file.mimetype)) cb(null, true);
+  else cb(new Error("Only JPEG, PNG, GIF images are allowed"), false);
+};
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB max
+});
+
+// -------------------------
+// SAVE profile (with image)
+// -------------------------
+app.put("/api/users/:id", upload.single("profilePicture"), async (req, res) => {
+  const userId = Number(req.params.id);
+  const {
+    first_name,
+    last_name,
+    aboutMe,
+    interests,
+    favoriteBooks,
+    favoriteGenre,
+    favoriteMusic,
+    miscellaneous,
+  } = req.body;
+
+  let profilePicturePath = null;
+  if (req.file) profilePicturePath = `/uploads/${req.file.filename}`;
 
   try {
+    // Update users table
+    await db.query("UPDATE users SET first_name = ?, last_name = ? WHERE id = ?", [
+      first_name,
+      last_name,
+      userId,
+    ]);
 
-    const id = req.params.id;
-    
-    if (!id) {
-      return res.status(400).json({ error: "Missing id for delete" });
-    }
+    // Insert or update profile
+    await db.query(
+      `INSERT INTO user_profiles
+        (user_id, profile_picture, about_me, interests, favorite_books, favorite_genre, favorite_music, miscellaneous)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON DUPLICATE KEY UPDATE
+        profile_picture = VALUES(profile_picture),
+        about_me = VALUES(about_me),
+        interests = VALUES(interests),
+        favorite_books = VALUES(favorite_books),
+        favorite_genre = VALUES(favorite_genre),
+        favorite_music = VALUES(favorite_music),
+        miscellaneous = VALUES(miscellaneous)`,
+      [
+        userId,
+        profilePicturePath,
+        aboutMe || null,
+        interests || null,
+        favoriteBooks || null,
+        favoriteGenre || null,
+        favoriteMusic || null,
+        miscellaneous || null,
+      ]
+    );
 
-    const [result] = await db.query(sql, [id]);
-
-    
-    if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Location not found" });
-    }
-
-    res.json({
-      success: true,
-      message: "Location deleted successfully",
-      deletedId: id
-    });
-
-    console.log("Delete result:", result);
+    res.json({ success: true, profilePicture: profilePicturePath });
   } catch (err) {
-    console.error("Error deleting location", err);
-    res.status(500).json({
-      error: "Failed to delete location",
-      details: err.message,
-    });
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
   }
 });
 
-
-
-
-app.post('/api/signup', async (req, res) => {
-  console.log("Received request for /api/signup");
-
-  const sql = `insert into users (username, password, first_name, last_name) values (?,?,?,?)`;
+// -------------------------
+// GET full profile by ID
+// -------------------------
+app.get("/api/users/:id", async (req, res) => {
+  const userId = Number(req.params.id);
 
   try {
+    const [rows] = await db.query(
+      `SELECT u.id, u.username, u.first_name, u.last_name,
+              up.profile_picture AS profilePicture,
+              up.about_me AS aboutMe,
+              up.interests,
+              up.favorite_books AS favoriteBooks,
+              up.favorite_genre AS favoriteGenre,
+              up.favorite_music AS favoriteMusic,
+              up.miscellaneous
+       FROM users u
+       LEFT JOIN user_profiles up ON u.id = up.user_id
+       WHERE u.id = ?`,
+      [userId]
+    );
 
-    const {username, password, first_name, last_name} = req.body;
-    const [result] = await db.query(sql, [username, password, first_name, last_name]);
+    if (rows.length === 0) return res.status(404).json({ message: "User not found" });
 
-   
-    res.json({
-      success: true,
-      message: "Location added successfully",
-      data: {
-        id: result.insertId,
-        username,
-        password,
-        first_name,
-        last_name,
-         userId: result.insertId   
-      }
-    });
-
-
+    res.json(rows[0]);
   } catch (err) {
-    console.error("Error adding user", err);
-    res.status(500).json({
-      error: "Failed to add user",
-      details: err.message
-    });
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// -------------------------
+// GET user ID by username
+// -------------------------
+app.get("/api/users/username/:username", async (req, res) => {
+  const { username } = req.params;
+
+  try {
+    const [rows] = await db.query("SELECT id FROM users WHERE username = ?", [username]);
+    if (rows.length === 0) return res.status(404).json({ message: "User not found" });
+
+    res.json({ userId: rows[0].id });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
   }
 });
 

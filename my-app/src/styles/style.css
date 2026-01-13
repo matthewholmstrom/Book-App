@@ -1,14 +1,14 @@
 html, body {
-  margin: 0;
-  padding: 0;
+  overflow: hidden;   /* prevents background scroll */
   background-color: #34495e;
-  overflow-x: hidden; /* prevents horizontal scroll */
+   margin: 0;
+  padding: 0;
 }
 
 .homepage-body, .login-body {
   background-color: #34495e;
   min-height: 100vh;     /* full viewport height */
-  width: 100vw;          /* full viewport width */
+  width: 100%;          /* full viewport width */
   margin: 0;             /* remove default margin */
   padding: 0;            /* remove default padding */
   display: flex;
@@ -74,6 +74,22 @@ margin: 0;
   background-color: #3466af;
 }
 
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+
+}
+
+.login-page-content {
+  background-color: #000;
+  padding: 3rem 3.5rem;     /* ⬅ more horizontal breathing room */
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;        /* ⬅ wider card */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
 
 .login-page-content {
   background: black;
@@ -118,10 +134,12 @@ margin: 0;
 
 
 .dashboard-page {
-  min-height: 100vh;
+  height: 100vh; 
   display: flex;
   flex-direction: column;
-    width: 100vw;  
+    width: 100%;  
+    
+
 }
 
 
@@ -133,7 +151,8 @@ margin: 0;
   display: flex;
   gap: 20px;
   align-items: center;
-
+  width: 100%;
+  box-sizing: border-box;
   
 }
 
@@ -151,6 +170,10 @@ margin: 0;
 .dashboard-container {
   flex: 1;
   display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  
   
 }
 
@@ -196,69 +219,105 @@ margin: 0;
   background-color: white;
   overflow-y: auto;
   box-sizing: border-box;
+  width: 100%;
 }
 
-
-.my-books-container {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-
-.add-book-form {
+/* ===================== MAIN CONTENT AREA STYLING ===================== */
+.main-content {
+  flex-grow: 1;
+  background-color: white;
+  padding: 40px 50px;
   display: flex;
-  gap: 15px;
-  margin-bottom: 25px;
+  flex-direction: column;
+  align-items: center;      /* center the container */
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: calc(100vh - 50px); 
 }
 
-.add-book-form input[type="text"] {
-  flex: 1;
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+/* Container for form + table */
+.content-container {
+  width: 100%;
+  max-width: 900px;
+  background: #f9fafb; /* subtle off-white */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
   box-sizing: border-box;
 }
 
-.add-book-form button {
-  padding: 8px 16px;
+/* Form styling */
+.add-book-form, .recs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.add-book-form input, .recs-form input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.add-book-form button, .recs-form button {
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
   background-color: #2a6ebb;
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.1s;
 }
 
-.add-book-form button:hover {
+.add-book-form button:hover, .recs-form button:hover {
   background-color: #204d8f;
+  
 }
 
-
-.books-table {
+/* Table styling */
+.books-table, .recs-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  margin-top: 10px;
 }
 
-.books-table th,
-.books-table td {
-  border: 1px solid #ddd;
+.books-table th, .books-table td, 
+.recs-table th, .recs-table td {
   padding: 12px 15px;
   text-align: left;
 }
 
-.books-table th {
-  background-color: #f7f7f7;
+.books-table th, .recs-table th {
+  background-color: #2a6ebb;
+  color: white;
   font-weight: 700;
 }
 
+.books-table tr:nth-child(even), .recs-table tr:nth-child(even) {
+  background-color: #f0f8ff;
+}
 
-.books-table button {
+.books-table tr:hover, .recs-table tr:hover {
+  background-color: #d0e4ff;
+}
+
+.books-table button, .recs-table button {
   padding: 6px 12px;
-  margin-right: 8px;
   border-radius: 4px;
   border: none;
   cursor: pointer;
@@ -267,28 +326,24 @@ margin: 0;
   transition: background-color 0.2s ease;
 }
 
-.books-table button:hover {
-  opacity: 0.85;
-}
-
-.books-table button:first-of-type {
+.books-table button:first-of-type, .recs-table button.send-button {
   background-color: #27ae60;
   color: white;
 }
 
-.books-table button:last-of-type {
+.books-table button:last-of-type, .recs-table button.delete-button {
   background-color: #e74c3c;
   color: white;
 }
 
+.books-table button:hover, .recs-table button:hover {
+  opacity: 0.85;
+}
 
-.books-table input[type="text"] {
+/* Make table horizontally scrollable if viewport is small */
+.table-wrapper {
   width: 100%;
-  padding: 6px 10px;
-  box-sizing: border-box;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+  overflow-x: auto;
 }
 
 .converted-body {
@@ -302,7 +357,7 @@ margin: 0;
   font-family: "Inter", sans-serif;
   background-color: #aecdca; 
   min-height: 100vh;
-  width: 100vw;
+  width: 100%;
   margin: 0;
    padding: 40px 0 0 0;    
   box-sizing: border-box;
@@ -494,7 +549,7 @@ margin: 0;
   gap: 25px;
   font-weight: 600;
   color: white;
-  width: 100vw;
+  width: 100%;
   box-sizing: border-box;
   position: fixed;
   top: 0;
@@ -521,7 +576,7 @@ margin: 0;
 .page-container {
   display: flex;
   min-height: 100vh;
-  width: 100vw;
+  width: 100%;
   padding-top: 50px; 
   box-sizing: border-box;
 
@@ -800,4 +855,321 @@ margin: 0;
 .password-message{
   color: white;
    font-size: 18px;
+}
+
+input, button {
+  min-height: 40px;
+}
+
+
+/* Modal overlay (background) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* dark semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  /* fade-in animation */
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #1e2d39; /* match dashboard dark theme */
+  padding: 25px 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: white;
+  position: relative;
+
+  /* scale animation */
+  transform: scale(0.9);
+  animation: scaleIn 0.3s forwards;
+}
+
+/* Modal title */
+.modal-content h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  color: #f4f9f7;
+}
+
+/* Book cover image */
+.modal-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 2px solid #4db3c9;
+}
+
+/* Close button */
+.modal-content button {
+  background-color: #4db3c9;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal-content button:hover {
+  background-color: #3466af;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1);
+  }
+}
+
+.messaging-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.messaging-container h2 {
+  color: #1e2d39;
+  font-size: 28px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.messaging-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.messaging-form input[type="text"],
+.messaging-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.messaging-form button {
+  width: 150px;
+  background-color: #2a6ebb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-self: flex-start;
+}
+
+.messaging-form button:hover {
+  background-color: #204d8f;
+}
+
+/* Inbox Table */
+.inbox-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+.inbox-table th,
+.inbox-table td {
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.inbox-table th {
+  background-color: #f7f7f7;
+  font-weight: 700;
+}
+
+.inbox-table tr:hover {
+  background-color: #f0f8ff;
+}
+
+.inbox-table button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background-color 0.2s ease;
+}
+
+.inbox-table button.send-button {
+  background-color: #27ae60;
+  color: white;
+}
+
+.inbox-table button.send-button:hover {
+  opacity: 0.85;
+}
+
+.inbox-table button.delete-button {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.inbox-table button.delete-button:hover {
+  opacity: 0.85;
+}
+
+/* Message modal popup */
+.message-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.message-modal-content {
+  background-color: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-sizing: border-box;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.message-modal-content h3 {
+  margin-top: 0;
+  color: #1e2d39;
+}
+
+.message-modal-content p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.message-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.message-modal-close:hover {
+  color: #2a6ebb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .messaging-container {
+    padding: 15px;
+  }
+
+  .message-modal-content {
+    padding: 20px;
+  }
+}
+
+
+.profile-card {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-form input,
+.profile-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.profile-section {
+  margin-bottom: 15px;
+}
+
+.profile-card button {
+  background-color: #2a6ebb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* Profile picture container */
+.profile-card img {
+  display: block;          /* ensures the image is on its own line */
+  margin: 0 auto 15px;     /* centers and adds space below */
+  width: 200px;            /* increased from 160px to 200px */
+  height: 200px;           /* maintain square shape */
+  object-fit: cover;       /* ensures image fills the square nicely */
+  border-radius: 12px;
+}
+
+/* Upload button below the image */
+.profile-card button.main-button {
+  display: block;
+  margin: 0 auto;          /* centers the button */
+  padding: 12px 30px;      /* slightly bigger button for balance */
+}
+
+/* Remove any default file input styles */
+.profile-card input[type="file"] {
+  display: none;           /* hidden, triggered by button */
 }

@@ -41,7 +41,7 @@ export default function Converted() {
               <div className="card-wrapper main-card">
                 <h3>Book Recommendations?</h3>
                 <p>Get book recommendations based on author or genre. </p>
-                <button className="main-button" onClick={() => navigate("/recommendations")}>What's Next</button>
+                <button className="main-button" onClick={() => navigate("/recommendations")}>Get Recommendations</button>
               </div>
             </section>
           </main>

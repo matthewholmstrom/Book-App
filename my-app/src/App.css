@@ -39,12 +39,6 @@
 
 
 
-body { display: flex;
-  align-items: center; 
-  justify-content: center;
-  min-height: 100vh;
-}
-
 
 .signup-group{background-color: lightblue;
  
@@ -85,3 +79,7 @@ body { display: flex;
 .fa-solid fa-globe{
   padding-top: 10px;
 }
+
+
+.error{color: white;
+font-size: 18px;}

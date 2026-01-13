@@ -9,6 +9,10 @@ import  LocationsPage from "./pages/LocationsPage";
 import  Signup from "./pages/Signup";
 import  RecommendationsPage from "./pages/RecommendationsPage";
 import  PassReset from "./pages/PasswordReset";
+import InboxPage from "./pages/InboxPage"; // new import
+import UserProfilePage from './pages/UserProfilePage'; // new import
+
+
 
 function HomePage() {
   const navigate = useNavigate();
@@ -31,6 +35,7 @@ function HomePage() {
   );
 }
 
+
 function App() {
   return (
     <Router>
@@ -41,9 +46,11 @@ function App() {
         <Route path="/converted" element={<Converted />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/locations" element={<LocationsPage />} />
-         <Route path="/signup" element={<Signup />} />
-         <Route path="/recommendations" element={<RecommendationsPage />} />
-         <Route path="/reset" element={<PassReset />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/recommendations" element={<RecommendationsPage />} />
+        <Route path="/reset" element={<PassReset />} />
+        <Route path="/inbox" element={<InboxPage />} /> {/* new route */}
+        <Route path="/myprofile" element={<UserProfilePage/>} /> {/* added */}
       </Routes>
     </Router>
   );

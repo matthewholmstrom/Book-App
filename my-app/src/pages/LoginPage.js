@@ -42,31 +42,43 @@ function LoginPage() {
        
 
           <form onSubmit={handleSubmit} className="login-form">
-            <input 
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
+  <input 
+    type="text"
+    placeholder="Username"
+    value={username}
+    onChange={(e) => setUsername(e.target.value)}
+    required
+  />
 
-            <input 
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+  <input 
+    type="password"
+    placeholder="Password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    required
+  />
 
-            <button className="enter-button" type="submit">
-              Enter App
-            </button>
+  <button className="enter-button" type="submit">
+    Enter App
+  </button>
 
-            {error && <p className="error">{error}</p>}
-             <p className='signup'> Don't have an account? <Link to="/signup" className= "signup_link">Sign up</Link> </p>  
-      <p className='password'> Forgot your <Link to="/reset" className= "password_link">Password?</Link> </p> 
-          </form>
-      </div>
+  {/* ===== TEST DASHBOARD BUTTON ===== */}
+  <button
+    type="button"
+    className="enter-button2"
+    onClick={() => window.location.href = "http://localhost:3000/converted"}
+  >
+    Dashboard
+  </button>
+
+  {error && <p className="error">{error}</p>}
+  <p className='signup'>
+    Don't have an account? <Link to="/signup" className="signup_link">Sign up</Link>
+  </p>
+  <p className='password'>
+    Forgot your <Link to="/reset" className="password_link">Password?</Link>
+  </p>
+</form>      </div>
       
      </div>
     
